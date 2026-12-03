@@ -46,7 +46,7 @@ jobs:
           UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
         run: |
           case "$UPDATE_TYPE" in
-            version-update:semver-patch)
+            version-update:semver-patch|version-update:semver-minor)
               echo "eligible=true" >> "$GITHUB_OUTPUT" ;;
             *)
               echo "Not auto-merging update-type '${UPDATE_TYPE}'; a human reviews it."
