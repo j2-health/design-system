@@ -239,6 +239,21 @@ describe('SidebarNav', () => {
       rerender(<SidebarNav {...baseProps} apps={[apps[0]]} collapsed />)
       expect(screen.queryByText('App One')).not.toBeInTheDocument()
     })
+
+    it('lays out two apps in two columns', async () => {
+      await renderNav()
+      await userEvent.click(screen.getByLabelText('App One, switch app'))
+      const launcher = await screen.findByRole('menu', { name: 'Apps' })
+      expect(launcher.style.getPropertyValue('--launcher-columns')).toBe('2')
+    })
+
+    it('caps the columns at three for three or more apps', async () => {
+      const three = [...apps, { key: 'three', label: 'App Three', icon }]
+      await renderNav({ apps: three })
+      await userEvent.click(screen.getByLabelText('App One, switch app'))
+      const launcher = await screen.findByRole('menu', { name: 'Apps' })
+      expect(launcher.style.getPropertyValue('--launcher-columns')).toBe('3')
+    })
   })
 
   describe('scope block', () => {

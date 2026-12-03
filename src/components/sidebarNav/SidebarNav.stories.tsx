@@ -258,6 +258,11 @@ export const SingleApp: Story = {
   args: { apps: [apps[0]] },
 }
 
+/** Two apps: the launcher panel is two columns, not three with a gap. */
+export const TwoApps: Story = {
+  args: { apps: apps.slice(0, 2), appKey: apps[0].key },
+}
+
 /** A scope block: a select that sets context for the pages under it. */
 export const ScopeBlock: Story = {
   args: { sections: scopedSections },
