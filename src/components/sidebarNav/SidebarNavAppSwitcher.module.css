@@ -71,9 +71,11 @@ button.railMark:hover,
 
 /* ---------- launcher panel -------------------------------------------- */
 
+/* Column count follows the app count (set inline as --launcher-columns),
+   capped at 3 so it wraps the same as it always has from four apps up. */
 .launcher {
   display: grid;
-  grid-template-columns: repeat(3, 96px);
+  grid-template-columns: repeat(var(--launcher-columns, 3), 96px);
   gap: 4px;
 }
 

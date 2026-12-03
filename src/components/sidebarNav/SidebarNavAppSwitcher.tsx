@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { DotsNineIcon } from '@phosphor-icons/react'
 import cx from 'classnames'
 
@@ -52,7 +52,14 @@ export const SidebarNavAppSwitcher = ({
       arrow={false}
       paddingSize="xs"
       content={
-        <div className={styles.launcher} role="menu" aria-label="Apps">
+        <div
+          className={styles.launcher}
+          role="menu"
+          aria-label="Apps"
+          style={
+            { '--launcher-columns': Math.min(apps.length, 3) } as CSSProperties
+          }
+        >
           {apps.map((app) => (
             <BareButton
               key={app.key}
