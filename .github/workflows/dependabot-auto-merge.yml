@@ -1,7 +1,9 @@
-# Auto-merge Dependabot patch PRs. Majors always wait for a human.
+# Auto-merge Dependabot patch and minor PRs. Majors always wait for a human,
+# and so does any bump fetch-metadata cannot classify.
 #
-# Patch only: these components render in customer-facing applications, and
-# the unit tests do not catch visual regressions that a minor can introduce.
+# These components render in customer-facing applications and the unit tests
+# do not catch visual regressions, so this repo's CI (lint, unit tests, build,
+# type-check, analyze) still gates every merge: the workflow waits for it.
 
 name: Dependabot Auto-Merge
 
@@ -46,7 +48,7 @@ jobs:
           UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
         run: |
           case "$UPDATE_TYPE" in
-            version-update:semver-patch)
+            version-update:semver-patch|version-update:semver-minor)
               echo "eligible=true" >> "$GITHUB_OUTPUT" ;;
             *)
               echo "Not auto-merging update-type '${UPDATE_TYPE}'; a human reviews it."
