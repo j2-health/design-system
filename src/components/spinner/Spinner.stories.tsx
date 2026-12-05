@@ -10,7 +10,6 @@ const meta: Meta<typeof Spinner> = {
   argTypes: {
     size: {
       control: 'number',
-      defaultValue: 80,
     },
   },
   args: {
