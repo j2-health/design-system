@@ -12,7 +12,6 @@ const meta: Meta<typeof InputNumber> = {
   argTypes: {
     step: {
       control: 'number',
-      defaultValue: 1,
     },
     onChange: { action: 'changed' },
   },
