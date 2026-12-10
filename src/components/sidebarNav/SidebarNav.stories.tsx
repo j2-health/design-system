@@ -253,9 +253,14 @@ export const Collapsed: Story = {
   args: { collapsed: true },
 }
 
-/** One app: the switcher is a static name, and nothing on the rail. */
+/** One app: no switcher row, so the header is shorter. */
 export const SingleApp: Story = {
   args: { apps: [apps[0]] },
+}
+
+/** One app, collapsed: no switcher row on the rail either. */
+export const SingleAppCollapsed: Story = {
+  args: { apps: [apps[0]], collapsed: true },
 }
 
 /** Two apps: the launcher panel is two columns, not three with a gap. */

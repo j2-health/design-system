@@ -25,10 +25,6 @@ button.trigger:hover,
   background: var(--j2-color-fill-secondary);
 }
 
-.triggerStatic {
-  cursor: default;
-}
-
 .triggerLabel {
   min-width: 0;
   overflow: hidden;
@@ -49,7 +45,8 @@ button.trigger:hover,
 
 /* ---------- app-grid button (collapsed) ------------------------------- */
 
-/* 32px, as the expanded trigger, so nothing below moves on collapse.
+/* 32px, as the expanded trigger, so nothing below moves on collapse, with
+   two or more apps (a single app renders no switcher row at all).
    Borderless like the rail's rows; a fill on hover. */
 .railMark {
   display: flex;
