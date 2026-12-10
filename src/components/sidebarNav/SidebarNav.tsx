@@ -71,7 +71,10 @@ export type SidebarNavApp = {
 }
 
 export type SidebarNavProps = {
-  /** Every app the user can open. With one, the switcher is a static name. */
+  /**
+   * Every app the user can open. With one app (or zero), there's no switcher
+   * row at all, and the header is shorter.
+   */
   apps: SidebarNavApp[]
   /** The current app. */
   appKey: string

@@ -21,7 +21,7 @@ type Props = {
  * filled bar with the current app's name and an app-grid glyph; it opens a
  * panel of app tiles, each with its name over its mark. Collapsed, the
  * app-grid glyph alone opens the same panel. With one app there's nowhere to
- * switch to: the bar is a static name, and the rail shows nothing.
+ * switch to, so it renders nothing in either state.
  */
 export const SidebarNavAppSwitcher = ({
   apps,
@@ -34,14 +34,7 @@ export const SidebarNavAppSwitcher = ({
   const label = apps.find((app) => app.key === appKey)?.label ?? ''
   const single = apps.length < 2
 
-  if (single) {
-    if (collapsed) return null
-    return (
-      <div className={cx(styles.trigger, styles.triggerStatic)}>
-        <span className={styles.triggerLabel}>{label}</span>
-      </div>
-    )
-  }
+  if (single) return null
 
   const panel = (children: ReactNode) => (
     <Popover

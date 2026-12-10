@@ -17,13 +17,14 @@
   border-right: 1px solid var(--j2-color-border-secondary);
 }
 
+/* Sized by its content: with two or more apps, the app-switcher row plus the
+   brand row is 80px; with one app (no switcher row) it's 44px. */
 .header {
   display: flex;
   flex: none;
   flex-direction: column;
   gap: 4px;
   box-sizing: border-box;
-  height: 80px;
   padding: 0 8px 4px;
 }
 

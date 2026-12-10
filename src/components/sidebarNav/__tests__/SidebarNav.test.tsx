@@ -231,13 +231,14 @@ describe('SidebarNav', () => {
       expect(screen.getByLabelText('App One, switch app')).toBeInTheDocument()
     })
 
-    it('with one app, is a static name, and nothing on the rail', async () => {
+    it('with one app, shows no switcher row, collapsed or expanded', async () => {
       const { rerender } = await renderNav({ apps: [apps[0]] })
-      expect(screen.getByText('App One')).toBeInTheDocument()
+      expect(screen.queryByText('App One')).not.toBeInTheDocument()
       expect(screen.queryByLabelText(/switch app/)).not.toBeInTheDocument()
 
       rerender(<SidebarNav {...baseProps} apps={[apps[0]]} collapsed />)
       expect(screen.queryByText('App One')).not.toBeInTheDocument()
+      expect(screen.queryByLabelText(/switch app/)).not.toBeInTheDocument()
     })
 
     it('lays out two apps in two columns', async () => {
