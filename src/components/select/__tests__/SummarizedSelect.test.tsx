@@ -3,6 +3,8 @@ import { ConfigProvider } from 'antd'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent, { PointerEventsCheckLevel } from '@testing-library/user-event'
 import { SummarizedSelect } from '../SummarizedSelect'
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
 
 const mockOptions = [
   { label: 'Bronze Plan', value: 'bronze' },
@@ -719,6 +721,26 @@ describe('SummarizedSelect', () => {
       expect(other.className).not.toContain(
         'bg-[var(--j2-color-primary-bg-hover)]'
       )
+    })
+
+    // The hover colour must be a variable base.css defines: the row used
+    // `--j2-color-bg-hover`, which nothing defines, so unselected rows never
+    // highlighted on hover in any dropdown-trigger select.
+    it('highlights an unselected row on hover with a defined colour', async () => {
+      const user = userEvent.setup()
+      renderDropdown()
+      await user.click(screen.getByText('Silver Plan'))
+
+      const other = await screen.findByRole('option', { name: 'Gold Plan' })
+      const hoverVar = other.className.match(
+        /hover:bg-\[var\((--[a-z0-9-]+)\)\]/
+      )?.[1]
+      expect(hoverVar).toBe('--j2-control-item-bg-hover')
+      const baseCss = readFileSync(
+        path.resolve(__dirname, '../../../stylesheets/base.css'),
+        'utf8'
+      )
+      expect(baseCss).toContain(`${hoverVar}:`)
     })
   })
 

@@ -581,7 +581,7 @@ export function SummarizedSelect({
           'px-3 py-1.5 rounded cursor-pointer text-sm',
           isSelected
             ? 'bg-[var(--j2-color-primary-bg-hover)] font-semibold text-[var(--j2-color-primary)] hover:bg-[var(--j2-color-primary-bg-hover)]'
-            : 'hover:bg-[var(--j2-color-bg-hover)]'
+            : 'hover:bg-[var(--j2-control-item-bg-hover)]'
         )}
       >
         {props.optionRender ? (
