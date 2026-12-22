@@ -121,7 +121,7 @@
     "yup": "^1.4.0"
   },
   "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "^4.71.1"
+    "@rollup/rollup-linux-x64-gnu": "^5.1.0"
   },
   "eslintConfig": {
     "extends": [
